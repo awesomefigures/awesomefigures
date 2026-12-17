@@ -7,6 +7,79 @@ from importlib import import_module
 from typing import Any
 
 __version__ = "1.0.0rc1"
+from .accessibility import (
+    DEFAULT_ACCESSIBILITY_MODES,
+    figure_to_rgba,
+    figure_variants,
+    simulate_cvd_image,
+    simulate_figure,
+    show_accessibility_panel,
+    save_accessibility_panel,
+    to_grayscale_image,
+    to_print_stress_image,
+)
+from .vector_accessibility import show_vector_accessibility_panel
+from .alpha import AlphaCompensation, compensate_alpha, composite, minimum_alpha
+from .api import (
+    DEFAULT_LINESTYLES,
+    DEFAULT_MARKERS,
+    color_palette,
+    contrast_palette,
+    plot_scheme,
+    scatter_scheme,
+    show_palette,
+)
+from .color_spaces import contrast_ratio, delta_e_ok, relative_luminance, srgb_to_oklab, to_hex, to_rgb
+from .contrast import luminance_contrast, luminance_ladder
+from .presets import PalettePreset, register_palette, get_palette, available_palettes
+from .publication import (
+    TEX_PT_PER_INCH,
+    LatexLayout,
+    LatexProbeError,
+    LatexFontInfo,
+    find_latex_font,
+    FigureAudit,
+    FitResult,
+    PublicationStyle,
+    inspect_latex,
+    latex_style,
+    audit_figure,
+    fit_figure_to_latex,
+    verify_latex_placement,
+)
+from .auto_publication import (
+    Publication, PublicationError, ExportRecord, paper,
+    clear_publication_cache,
+)
+from .charts import pie_plot
+from .named_palettes import (
+    NamedPalette,
+    available_named_palettes,
+    get_named_palette,
+    named_palette,
+    named_colormap,
+)
+from .elegant import apply_elegant_axes, nice_tick_bounds
+from .contrast import print_safe_luminances
+from .style import (
+    HERI_CMAP,
+    HERI_IRIDESCENT_HEX,
+    HERI_NEUTRAL,
+    HERI_PALETTE,
+    available_styles,
+    panel_label,
+    save_figure,
+    set_style,
+    style_context,
+)
+from .palette import (
+    ColorCell,
+    ContrastGrid,
+    Palette,
+    RenderedColor,
+    color_for_luminance,
+    contrast_grid,
+)
 
 __all__ = [
     "Publication",
