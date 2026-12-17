@@ -5,7 +5,10 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from matplotlib.figure import Figure
 
 
 @dataclass(frozen=True)
@@ -18,7 +21,7 @@ class ExportSettings:
 
 
 def save(
-    fig,
+    fig: "Figure",
     path: str | Path,
     *,
     settings: ExportSettings = ExportSettings(),

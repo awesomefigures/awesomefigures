@@ -1,9 +1,12 @@
 """Immutable palette results and renderer adapters."""
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from ..colors import GamutColor, to_hex
+
+if TYPE_CHECKING:
+    from matplotlib.colors import ListedColormap
 
 
 @dataclass(frozen=True)
@@ -23,7 +26,7 @@ class GeneratedPalette:
         """8-bit representations; constraints apply before quantization."""
         return tuple(to_hex(rgb) for rgb in self.rgb)
 
-    def as_cmap(self, name: str = "awesomefigures"):
+    def as_cmap(self, name: str = "awesomefigures") -> "ListedColormap":
         """Create a sampled Matplotlib colormap without global registration."""
         from matplotlib.colors import ListedColormap
 

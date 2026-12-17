@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "file": "gallery.svg",
+  "sha256": "756a80c7ba045885bae5735e4883a7c7ef298d44350f84210857a722df120364",
+  "size_inches": [
+    7.283464566929134,
+    4.921259842519685
+  ],
+  "backend": "Agg",
+  "versions": {
+    "awesomefigures": "1.0.0rc1",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "fonts": [
+    "DejaVuSans.ttf"
+  ],
+  "settings": {
+    "dpi": 300,
+    "transparent": false,
+    "svg_text_as_paths": true
+  },
+  "metadata": {
+    "Date": null
+  },
+  "configuration": {
+    "seed": 2027,
+    "palette": [
+      "#781860",
+      "#05893E",
+      "#396FC8",
+      "#B25200"
+    ],
+    "sequential_hue": 250,
+    "palette_method": "greedy finite-grid maximin",
+    "minimum_oklab_distance": 0.22631067924786763,
+    "background_contrasts": [
+      10.009731869549519,
+      4.53587864454705,
+      4.931996137995609,
+      5.130585937822614
+    ],
+    "typography": "DejaVu Sans",
+    "dimensions_mm": [
+      185,
+      125
+    ]
+  }
+}

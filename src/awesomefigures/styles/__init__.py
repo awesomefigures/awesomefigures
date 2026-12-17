@@ -3,9 +3,13 @@
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from ..colors import RGBLike, to_rgb
 from ..typography import Typography
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
 
 
 @dataclass(frozen=True)
@@ -58,7 +62,7 @@ class FigureStyle:
             yield
 
 
-def apply_axes(ax, *, grid: bool = True, spine_offset_pt: float = 0) -> None:
+def apply_axes(ax: "Axes", *, grid: bool = True, spine_offset_pt: float = 0) -> None:
     """Style an existing Axes without adjusting ticks, limits or scales."""
     import math
 

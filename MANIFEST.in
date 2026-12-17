@@ -5,3 +5,8 @@ recursive-include examples *.py *.tex *.md *.sh
 recursive-include experiments *.py *.md *.json
 recursive-include AI_HANDOFF *.md
 recursive-include tests *.py
+include .gitignore requirements.txt
+recursive-include docs/source *.rst *.py *.html *.css
+recursive-include tools *.py *.js *.ps1
+recursive-include benchmarks *.py *.md
+recursive-include experiments *.png *.pdf *.svg
