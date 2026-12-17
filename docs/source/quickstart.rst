@@ -8,7 +8,7 @@ From a local checkout:
 
 .. code-block:: bash
 
-   python -m pip install -e .
+   python -m pip install -e ".[plot]"
 
 For development and documentation:
 
@@ -48,7 +48,7 @@ Run these commands from the repository root because the pip dependency is
 ``-e .[dev,docs,notebooks]``.
 
 **From another Conda project:** activate its environment, then run
-``python -m pip install -e /path/to/Colors`` to reuse the library
+``python -m pip install -e "/path/to/awesomefigures[plot]"`` to reuse the library
 without copying its source files. The import remains
 ``import awesomefigures as af``.
 

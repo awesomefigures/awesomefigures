@@ -1,0 +1,33 @@
+{
+  "seed": 2027,
+  "random_rgb_samples": 1000,
+  "maximum_srgb_roundtrip_error": 1.6653345369377348e-16,
+  "maximum_oklab_linear_rgb_roundtrip_error": 2.3431253504124783e-07,
+  "gamut_samples": 504,
+  "maximum_mapped_lightness_error": 6.526453821820155e-09,
+  "chroma_reductions": 503,
+  "palette": [
+    "#781860",
+    "#05893E",
+    "#396FC8",
+    "#B25200",
+    "#005256"
+  ],
+  "background_contrasts": [
+    10.009731869549519,
+    4.53587864454705,
+    4.931996137995609,
+    5.130585937822614,
+    8.921591543542181
+  ],
+  "minimum_oklab_distance": 0.19107853503822883,
+  "cvd_minimum_distances": {
+    "protanopia": 0.09589778073915452,
+    "deuteranopia": 0.012758855396089381,
+    "tritanopia": 0.0439695992304887
+  },
+  "warnings": [
+    "Some simulated deuteranopia colors are close in OKLab.",
+    "Some simulated tritanopia colors are close in OKLab."
+  ]
+}

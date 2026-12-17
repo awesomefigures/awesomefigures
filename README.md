@@ -1,5 +1,35 @@
 # AwesomeFigures
 
+## Modular release candidate (1.0.0rc1)
+
+This branch proposes a NumPy-only color core, deterministic palette generators,
+explicit accessibility diagnostics, and a Matplotlib integration without
+global method patches. Existing LaTeX publication support, named palettes,
+Studio, and historical figures remain available.
+
+```bash
+python -m pip install -e ".[plot]"
+```
+
+```python
+import awesomefigures as af
+import matplotlib.pyplot as plt
+
+palette = af.palettes.maximin(4, min_contrast=3)
+with af.styles.FigureStyle(palette=palette.rgb).context():
+    fig, ax = plt.subplots(figsize=af.layout.FigureSize(85, 60).inches())
+    ax.plot([1, 2, 3], [3, 5, 4])
+    fig.tight_layout()
+    af.export.save(fig, "figure.pdf", provenance={"palette": palette.hex})
+```
+
+See the [new public interfaces](docs/source/redesign.rst),
+[architectural audit](docs/development/architecture.md),
+[numerical validation](docs/development/numerical-validation.md), and
+[deterministic gallery](experiments/experiment002/README.md).
+The NumPy-only install is `pip install -e .`. Additional features require
+the appropriate optional extras. No stable release has been published.
+
 ## Automatic LaTeX publication from an existing figure
 
 Configure a trusted manuscript once; your already-computed figures inherit
@@ -46,14 +76,14 @@ For an existing development environment:
 
 ```bash
 python -m pip uninstall -y contrastcolors
-python -m pip install -e .
+python -m pip install -e ".[plot]"
 python -c "import awesomefigures as af; print(af.__version__)"
 ```
 
 For another library or project before a PyPI release:
 
 ```bash
-python -m pip install "awesomefigures @ git+https://github.com/heri-espino/Colors.git@main"
+python -m pip install "awesomefigures @ git+https://github.com/heri-espino/awesomefigures.git@main"
 ```
 
 For reproducible use, replace `main` with a pinned release tag or immutable
@@ -148,8 +178,8 @@ notebook extras from `pyproject.toml`.
 From the **repository root** (important for the relative editable install):
 
 ```bash
-git clone https://github.com/heri-espino/Colors.git
-cd Colors
+git clone https://github.com/heri-espino/awesomefigures.git
+cd awesomefigures
 conda env create -f environment.yml
 conda activate awesomefigures
 python -m pip check
@@ -173,9 +203,9 @@ jupyter lab
 
 **Using AwesomeFigures in a different Conda project:** activate that project's
 environment and install this checkout with
-`python -m pip install -e /path/to/Colors`. Alternatively, install a
+`python -m pip install -e "/path/to/awesomefigures[plot]"`. Alternatively, install a
 pinned Git commit with
-`python -m pip install "awesomefigures @ git+https://github.com/heri-espino/Colors.git@<commit-sha>"`.
+`python -m pip install "awesomefigures @ git+https://github.com/heri-espino/awesomefigures.git@<commit-sha>"`.
 This does not require changing the other project's Conda environment name.
 When distributing another library, declare `awesomefigures` as a dependency
 after it has been published to PyPI.
@@ -193,8 +223,8 @@ Install [Miniforge](https://github.com/conda-forge/miniforge) or Miniconda,
 clone the repository, and open an initialized Conda PowerShell:
 
 ~~~powershell
-git clone https://github.com/heri-espino/Colors.git
-cd Colors
+git clone https://github.com/heri-espino/awesomefigures.git
+cd awesomefigures
 Set-ExecutionPolicy -Scope Process Bypass
 .\tools\setup_and_run.ps1
 ~~~
@@ -262,7 +292,7 @@ See examples/latex_publication/README.md for the complete workflow.
 ## Install locally
 
 ```bash
-python -m pip install -e .
+python -m pip install -e ".[plot]"
 ```
 
 For development:

@@ -92,6 +92,37 @@ _ELEGANT_ENABLED = False
 _ELEGANT_DRAW_PATCHED = False
 _SPARSE_LINE_MARKERS = False
 
+# Historical style presets require draw-time hooks. Track ownership so
+# scoped styles do not permanently replace Matplotlib methods.
+_OWNED_PATCHES: list[tuple[type, str, object, object]] = []
+_PATCH_MARKERS: list[tuple[type, str]] = []
+
+
+def _patch(owner: type, name: str, wrapper) -> None:
+    original = getattr(owner, name)
+    setattr(owner, name, wrapper)
+    _OWNED_PATCHES.append((owner, name, original, wrapper))
+
+
+def _mark(owner: type, name: str) -> None:
+    setattr(owner, name, True)
+    _PATCH_MARKERS.append((owner, name))
+
+
+def _remove_hooks() -> None:
+    global _RASTER_PATCHED, _ELEGANT_DRAW_PATCHED
+    for owner, name, original, wrapper in reversed(_OWNED_PATCHES):
+        # Do not overwrite unrelated third-party changes.
+        if getattr(owner, name) is wrapper:
+            setattr(owner, name, original)
+    _OWNED_PATCHES.clear()
+    for owner, name in _PATCH_MARKERS:
+        if name in owner.__dict__:
+            delattr(owner, name)
+    _PATCH_MARKERS.clear()
+    _RASTER_PATCHED = False
+    _ELEGANT_DRAW_PATCHED = False
+
 
 def _install_elegant_draw() -> None:
     """Finalize numeric axes immediately before visible or exported rendering.
@@ -116,8 +147,8 @@ def _install_elegant_draw() -> None:
             thin_line_markers(self)
         return original_draw(self, renderer)
 
-    Axes.draw = draw
-    Axes._awesomefigures_elegant_draw = True
+    _patch(Axes, "draw", draw)
+    _mark(Axes, "_awesomefigures_elegant_draw")
     _ELEGANT_DRAW_PATCHED = True
 
 
@@ -167,7 +198,7 @@ def _install_rasterized_defaults() -> None:
         return
 
     _RASTER_PATCHED = True
-    Axes._awesomefigures_rasterized_defaults = True
+    _mark(Axes, "_awesomefigures_rasterized_defaults")
 
     original_scatter = Axes.scatter
     original_hexbin = Axes.hexbin
@@ -209,22 +240,22 @@ def _install_rasterized_defaults() -> None:
         artist = original_fill_between(self, *args, **kwargs)
         return _set_rasterized(artist) if _RASTERIZE_DENSE else artist
 
-    Axes.scatter = scatter
-    Axes.hexbin = hexbin
-    Axes.contourf = contourf
-    Axes.pcolormesh = pcolormesh
-    Axes.imshow = imshow
-    Axes.fill_between = fill_between
+    _patch(Axes, "scatter", scatter)
+    _patch(Axes, "hexbin", hexbin)
+    _patch(Axes, "contourf", contourf)
+    _patch(Axes, "pcolormesh", pcolormesh)
+    _patch(Axes, "imshow", imshow)
+    _patch(Axes, "fill_between", fill_between)
 
     try:
         from mpl_toolkits.mplot3d.axes3d import Axes3D
-    except Exception:
+    except ImportError:
         return
 
-    if getattr(Axes3D, "_awesomefigures_rasterized_defaults", False):
+    if Axes3D.__dict__.get("_awesomefigures_rasterized_defaults", False):
         return
 
-    Axes3D._awesomefigures_rasterized_defaults = True
+    _mark(Axes3D, "_awesomefigures_rasterized_defaults")
     original_plot_surface = Axes3D.plot_surface
     original_plot_trisurf = Axes3D.plot_trisurf
 
@@ -238,8 +269,8 @@ def _install_rasterized_defaults() -> None:
             kwargs.setdefault("rasterized", True)
         return original_plot_trisurf(self, *args, **kwargs)
 
-    Axes3D.plot_surface = plot_surface
-    Axes3D.plot_trisurf = plot_trisurf
+    _patch(Axes3D, "plot_surface", plot_surface)
+    _patch(Axes3D, "plot_trisurf", plot_trisurf)
 
 
 def _font_rcparams(font: str, *, use_tex: bool) -> dict:
@@ -390,6 +421,7 @@ def set_style(
         _ACCESSIBLE_SCATTER = False
         _ELEGANT_ENABLED = False
         _SPARSE_LINE_MARKERS = False
+        _remove_hooks()
         mpl.rcdefaults()
         return
 
@@ -413,18 +445,6 @@ def set_style(
                 "Use named_colormap(name) for heatmaps."
             )
         palette = selected.name
-
-    try:
-        plt.style.use("seaborn-v0_8-whitegrid")
-    except OSError:
-        plt.style.use("default")
-
-    _install_rasterized_defaults()
-    _RASTERIZE_DENSE = bool(rasterize)
-    _ACCESSIBLE_SCATTER = True
-    _ELEGANT_ENABLED = name == "elegante"
-    _SPARSE_LINE_MARKERS = True
-    _install_elegant_draw()
 
     font_key = font.strip().lower()
     if use_tex == "auto":
@@ -453,6 +473,18 @@ def set_style(
             "grid.alpha": 0.30,
             "grid.linewidth": 0.45,
         })
+    try:
+        plt.style.use("seaborn-v0_8-whitegrid")
+    except OSError:
+        plt.style.use("default")
+
+    _install_rasterized_defaults()
+    _RASTERIZE_DENSE = bool(rasterize)
+    _ACCESSIBLE_SCATTER = True
+    _ELEGANT_ENABLED = name == "elegante"
+    _SPARSE_LINE_MARKERS = True
+    _install_elegant_draw()
+
     mpl.rcParams.update(params)
 
 
@@ -487,6 +519,11 @@ def style_context(
         _ACCESSIBLE_SCATTER = previous_scatter
         _ELEGANT_ENABLED = previous_elegant
         _SPARSE_LINE_MARKERS = previous_sparse
+        if any((previous_rasterize, previous_scatter, previous_elegant, previous_sparse)):
+            _install_rasterized_defaults()
+            _install_elegant_draw()
+        else:
+            _remove_hooks()
         mpl.rcParams.update(previous)
 
 

@@ -330,6 +330,7 @@ Explore next
    :maxdepth: 2
 
    overview
+   redesign
    gallery
    notebooks/index
    studio
