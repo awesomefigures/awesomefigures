@@ -1,0 +1,2 @@
+5faff31e58d1bde6da5a658e6ff894895de4f58706671428321c340821e0dcc6  awesomefigures-1.0.0rc1-py3-none-any.whl
+acfa4031cace931f355a5339d8e649446dfae465be75bbf96ee7c6b94b4fd3ee  awesomefigures-1.0.0rc1.tar.gz

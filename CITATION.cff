@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and the version used."
+title: AwesomeFigures
+type: software
+authors:
+  - family-names: Espino Montelongo
+    given-names: Heriberto
+repository-code: "https://github.com/heri-espino/awesomefigures"
+license: MIT
+version: 1.0.0rc1

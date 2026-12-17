@@ -39,3 +39,12 @@ Consult `AI_HANDOFF/publication_automation.md` and the new Sphinx guide.
 Before declaring the task complete, run pytest, strict Sphinx and the real
 LaTeX integration workflow, then link evidence in the PR. Never merge the
 upstream PR without explicit user approval.
+
+## Release candidate design
+
+Use the modular NumPy-only color core and explicit FigureStyle/export
+interfaces for new general-purpose functionality. Do not add new process-wide
+Matplotlib monkey patches. Preserve the existing exact publication path and
+all historical data/artifacts. Use experimentNNN names for reproducible
+validation, and record results and unresolved acceptance criteria in the
+handoff. Consult `docs/development/architecture.md` before modifying modules.
